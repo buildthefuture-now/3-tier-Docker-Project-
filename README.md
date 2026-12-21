@@ -1,4 +1,4 @@
-# 3-Tier Docker Project
+# 3-Tier Docker Compose Project
 
 A starter project that runs an Nginx frontend, a Node.js API, and a PostgreSQL database using Docker Compose. The API connects to the database. The frontend currently serves a static page and does not yet call the API.
 
