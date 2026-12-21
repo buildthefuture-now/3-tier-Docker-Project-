@@ -120,6 +120,17 @@ db/init.sql
 sql
 SELECT 1;
 
+notepad .\frontend\index.html
+html
+<!doctype html>
+<html>
+  <head><title>Docker 3-Tier App</title></head>
+  <body>
+    <h1>Frontend is running</h1>
+    <p>Served by Nginx.</p>
+  </body>
+</html>
+
 Your folders should now contain those files alongside compose.yaml. Then run: docker compose up --build
 
 In VS Code, create each file inside its matching folder, then paste the matching code into it:
