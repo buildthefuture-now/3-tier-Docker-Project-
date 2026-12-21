@@ -1,7 +1,7 @@
 # 3-tier-Docker-Project-
 This project runs an Nginx frontend, a Node.js API, and a PostgreSQL database using Docker Compose. The API connects to the database; the frontend currently serves a static page.”
 _____________________________________________________________________________________________________________________________
-##Suggested project structure:
+## Project structure:
 
 docker-3-tier/
 ├── compose.yaml
