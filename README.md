@@ -1,7 +1,7 @@
 # 3-tier-Docker-Project-
-This project uses a three-tier architecture: the browser loads the frontend served by Nginx, the frontend communicates with a Node.js API, and the API reads from and writes to a PostgreSQL database.
-______________________________________________________________________________________________________________________________
-Suggested project structure:
+This project runs an Nginx frontend, a Node.js API, and a PostgreSQL database using Docker Compose. The API connects to the database; the frontend currently serves a static page.”
+_____________________________________________________________________________________________________________________________
+##Suggested project structure:
 
 docker-3-tier/
 ├── compose.yaml
