@@ -71,7 +71,7 @@ docker-3-tier/
 
 Next, add the files inside them; Compose needs a Dockerfile in both frontend and api, plus db/init.sql because the Compose file mounts it.
 
-In VS Code, open C:\docker-3-tier and create these files:
+In VS Code, create these files:
 
 frontend/Dockerfile
 FROM nginx:alpine
