@@ -54,7 +54,7 @@ services:
 volumes:
   postgres_data:
 
-Run: docker compose up --build
+## Run the Project
 _________________________________________________________________________________________________________________________
 From your current prompt, create the folders
 Run: mkdir frontend, api, db
