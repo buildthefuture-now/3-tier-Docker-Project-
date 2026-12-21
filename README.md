@@ -1,8 +1,18 @@
-# 3-tier-Docker-Project-
-This project runs an Nginx frontend, a Node.js API, and a PostgreSQL database using Docker Compose. The API connects to the database; the frontend currently serves a static page.”
+# 3-Tier Docker Project
 
-## Project structure:
+A starter project that runs an Nginx frontend, a Node.js API, and a PostgreSQL database using Docker Compose. The API connects to the database. The frontend currently serves a static page and does not yet call the API.
 
+## Architecture
+
+```text
+Browser → Nginx frontend
+
+Node.js API → PostgreSQL database
+```
+
+## Project Structure
+
+```text
 docker-3-tier/
 ├── compose.yaml
 ├── frontend/
@@ -14,9 +24,13 @@ docker-3-tier/
 │   └── server.js
 └── db/
     └── init.sql
+```
 
-compose.yaml:
+## Docker Compose Configuration
 
+The services are defined in `compose.yaml`:
+
+```yaml
 services:
   frontend:
     build: ./frontend
@@ -53,94 +67,34 @@ services:
 
 volumes:
   postgres_data:
+```
 
 ## Run the Project
 
-From your current prompt, create the folders
-Run: mkdir frontend, api, db
+From the project root—the folder containing `compose.yaml`—start the services:
 
-docker-3-tier/
-├── compose.yaml
-├── frontend/
-│   └── Dockerfile
-├── api/
-│   ├── Dockerfile
-│   └── package.json
-└── db/
-    └── init.sql
+```powershell
+docker compose up --build
+```
 
-Next, add the files inside them; Compose needs a Dockerfile in both frontend and api, plus db/init.sql because the Compose file mounts it.
+Open the frontend at:
 
-In VS Code, create these files:
+```text
+http://localhost:8080
+```
 
-frontend/Dockerfile
-FROM nginx:alpine
-COPY index.html /usr/share/nginx/html/index.html
+Stop the services by pressing **Ctrl+C**, or run:
 
-api/Dockerfile
-Dockerfile
-FROM node:20-alpine
-WORKDIR /app
-COPY package.json ./
-RUN npm install
-COPY server.js ./
-EXPOSE 3000
-CMD ["npm", "start"]
+```powershell
+docker compose down
+```
 
-api/package.json
-json
-{
-  "name": "docker-3-tier-api",
-  "version": "1.0.0",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "pg": "^8.13.1"
-  }
-}
+To also remove the database volume and its stored data, run:
 
-api/server.js
-javascript
-const http = require("http");
-const { Pool } = require("pg");
+```powershell
+docker compose down -v
+```
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+## Note
 
-http.createServer(async (_req, res) => {
-  try {
-    await pool.query("SELECT 1");
-    res.writeHead(200, { "Content-Type": "text/plain" });
-    res.end("API is running and connected to PostgreSQL.");
-  } catch {
-    res.writeHead(500, { "Content-Type": "text/plain" });
-    res.end("API is running, but the database connection failed.");
-  }
-}).listen(process.env.PORT || 3000, "0.0.0.0");
-
-db/init.sql
-sql
-SELECT 1;
-
-notepad .\frontend\index.html
-html
-<!doctype html>
-<html>
-  <head><title>Docker 3-Tier App</title></head>
-  <body>
-    <h1>Frontend is running</h1>
-    <p>Served by Nginx.</p>
-  </body>
-</html>
-
-Your folders should now contain those files alongside compose.yaml. Then run: docker compose up --build
-
-In VS Code, create each file inside its matching folder, then paste the matching code into it:
-
-Open C:\docker-3-tier in VS Code.
-In the Explorer panel, right-click frontend → New File → enter Dockerfile. Open it, paste the frontend/Dockerfile code, then press Ctrl+S.
-Repeat inside frontend for index.html.
-Right-click api → New File. Create Dockerfile, package.json, and server.js one at a time; paste each matching code into its file and press Ctrl+S.
-Right-click db → New File → enter init.sql, paste its code, and press Ctrl+S.
-Be careful to create the file inside the correct folder and use the exact filename—especially Dockerfile with no extension. Then run docker compose up --build from the folder containing compose.yaml.
-
+The database credentials shown in `compose.yaml` are for local learning only. Do not use real passwords or production credentials in a public repository.
